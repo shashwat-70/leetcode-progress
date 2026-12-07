@@ -4,12 +4,12 @@ class MyQueue {
     Stack<Integer> s2;
 
     public MyQueue() {
-        s1=new Stack<Integer>();
-        s2=new Stack<Integer>();
+        s1=new Stack<Integer>();    
+        s2=new Stack<Integer>();    
     }
     
     public void push(int x) {
-        s1.push(x);    
+        s1.push(x);
     }
     
     public int pop() {
@@ -26,17 +26,17 @@ class MyQueue {
     }
     
     public int peek() {
-        int temp=0;
         int n1=s1.size();
+        int x=-1;
         for(int i=0;i<n1;i++){
-            temp=s1.pop();
-            s2.push(temp);
+            x=s1.pop();
+            s2.push(x);
         }
         int n2=s2.size();
         for(int i=0;i<n2;i++){
             s1.push(s2.pop());
         }
-        return temp;
+        return x;
     }
     
     public boolean empty() {
