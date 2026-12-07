@@ -20,6 +20,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0496-next-greater-element-i](https://github.com/shashwat-70/leetcode-progress/tree/master/0496-next-greater-element-i) |
 | [0503-next-greater-element-ii](https://github.com/shashwat-70/leetcode-progress/tree/master/0503-next-greater-element-ii) |
 | [0566-reshape-the-matrix](https://github.com/shashwat-70/leetcode-progress/tree/master/0566-reshape-the-matrix) |
+| [0622-design-circular-queue](https://github.com/shashwat-70/leetcode-progress/tree/master/0622-design-circular-queue) |
 | [0643-maximum-average-subarray-i](https://github.com/shashwat-70/leetcode-progress/tree/master/0643-maximum-average-subarray-i) |
 | [0645-set-mismatch](https://github.com/shashwat-70/leetcode-progress/tree/master/0645-set-mismatch) |
 | [0661-image-smoother](https://github.com/shashwat-70/leetcode-progress/tree/master/0661-image-smoother) |
@@ -258,6 +259,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0206-reverse-linked-list](https://github.com/shashwat-70/leetcode-progress/tree/master/0206-reverse-linked-list) |
 | [0234-palindrome-linked-list](https://github.com/shashwat-70/leetcode-progress/tree/master/0234-palindrome-linked-list) |
 | [0237-delete-node-in-a-linked-list](https://github.com/shashwat-70/leetcode-progress/tree/master/0237-delete-node-in-a-linked-list) |
+| [0622-design-circular-queue](https://github.com/shashwat-70/leetcode-progress/tree/master/0622-design-circular-queue) |
 | [0707-design-linked-list](https://github.com/shashwat-70/leetcode-progress/tree/master/0707-design-linked-list) |
 | [0876-middle-of-the-linked-list](https://github.com/shashwat-70/leetcode-progress/tree/master/0876-middle-of-the-linked-list) |
 | [1290-convert-binary-number-in-a-linked-list-to-integer](https://github.com/shashwat-70/leetcode-progress/tree/master/1290-convert-binary-number-in-a-linked-list-to-integer) |
@@ -300,6 +302,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0225-implement-stack-using-queues](https://github.com/shashwat-70/leetcode-progress/tree/master/0225-implement-stack-using-queues) |
 | [0232-implement-queue-using-stacks](https://github.com/shashwat-70/leetcode-progress/tree/master/0232-implement-queue-using-stacks) |
 | [0297-serialize-and-deserialize-binary-tree](https://github.com/shashwat-70/leetcode-progress/tree/master/0297-serialize-and-deserialize-binary-tree) |
+| [0622-design-circular-queue](https://github.com/shashwat-70/leetcode-progress/tree/master/0622-design-circular-queue) |
 | [0707-design-linked-list](https://github.com/shashwat-70/leetcode-progress/tree/master/0707-design-linked-list) |
 ## Queue
 |  |
@@ -307,6 +310,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0225-implement-stack-using-queues](https://github.com/shashwat-70/leetcode-progress/tree/master/0225-implement-stack-using-queues) |
 | [0232-implement-queue-using-stacks](https://github.com/shashwat-70/leetcode-progress/tree/master/0232-implement-queue-using-stacks) |
 | [0387-first-unique-character-in-a-string](https://github.com/shashwat-70/leetcode-progress/tree/master/0387-first-unique-character-in-a-string) |
+| [0622-design-circular-queue](https://github.com/shashwat-70/leetcode-progress/tree/master/0622-design-circular-queue) |
 ## Monotonic Stack
 |  |
 | ------- |
