@@ -15,19 +15,20 @@
  */
 class Solution {
     public List<Double> averageOfLevels(TreeNode root) {
-        List<Double> ans = new ArrayList<>();
-        ArrayDeque<TreeNode> queue=new ArrayDeque<>();
+        List<Double> ans=new ArrayList<>();
+        if(root==null)  return ans;
+        Queue<TreeNode> queue=new ArrayDeque<>();
         queue.add(root);
         while(!queue.isEmpty()){
             int n=queue.size();
-            long sum=0;//int overflows and produces negative wrapped around value
+            double sum=0;
             for(int i=0;i<n;i++){
                 TreeNode temp=queue.remove();
                 if(temp.left!=null) queue.add(temp.left);
                 if(temp.right!=null) queue.add(temp.right);
                 sum+=temp.val;
             }
-            ans.add((double)sum/n);
+            ans.add(sum/n);
         }
         return ans;
     }
