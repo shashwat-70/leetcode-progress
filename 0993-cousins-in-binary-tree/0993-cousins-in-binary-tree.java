@@ -15,33 +15,39 @@
  */
 class Solution {
     public boolean isCousins(TreeNode root, int x, int y) {
-        int Xh=NodeHeight(root,x,0);
-        int Yh=NodeHeight(root,y,0);
-        return (Xh==Yh) && (!isSibling(root,x,y));
+        int X=height(root,x,0);
+        int Y=height(root,y,0);
+        if(X!=Y){
+            return false;
+        }
+        return !isSiblings(root,x,y);
     }
-    
-    private static int NodeHeight(TreeNode root,int val,int h){
-        if(root==null){
+    public static int height(TreeNode node,int val,int h){
+        if(node==null){
             return -1;
         }
-        if(root.val==val){
+        if(node.val==val){
             return h;
         }
-        int height=NodeHeight(root.left,val,h+1);
-        if(height!=-1){
-            return height;
+        int left=height(node.left,val,h+1);
+        int right=height(node.right,val,h+1);
+        if(left!=-1){
+            return left;
         }
-        return NodeHeight(root.right,val,h+1);
+        if(right!=-1){
+            return right;
+        }
+        return -1;
     }
-    private static boolean isSibling(TreeNode root,int x,int y){
-        if(root==null || (root.left==null && root.right==null)){
+    public static boolean isSiblings(TreeNode root,int a,int b){
+        if(root==null){
             return false;
         }
         if(root.left!=null && root.right!=null){
-            if((root.left.val==x && root.right.val==y) || (root.left.val==y && root.right.val==x)){
+            if((root.left.val==a && root.right.val==b) || (root.left.val==b && root.right.val==a)){
                 return true;
             }
         }
-        return isSibling(root.left,x,y) || isSibling(root.right,x,y);
+        return isSiblings(root.left,a,b) || isSiblings(root.right,a,b);
     }
 }
