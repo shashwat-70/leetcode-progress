@@ -15,15 +15,15 @@
  */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
-        return func(root,root);
+        return traverse(root,root);
     }
-    private boolean func(TreeNode m,TreeNode n){
-        if(m==null && n==null){
+    static boolean traverse(TreeNode a,TreeNode b){
+        if(a==null && b==null){
             return true;
         }
-        if(m!=null && n==null || m==null && n!=null || m.val!=n.val){
+        if((a==null && b!=null) || (a!=null && b==null) || (a!=null && b!=null && a.val!=b.val)){
             return false;
         }
-        return func(m.left,n.right) && func(m.right,n.left);
+        return traverse(a.left,b.right) && traverse(a.right,b.left);
     }
 }
