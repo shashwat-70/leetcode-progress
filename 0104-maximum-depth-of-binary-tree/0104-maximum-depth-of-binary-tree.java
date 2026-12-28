@@ -15,11 +15,14 @@
  */
 class Solution {
     public int maxDepth(TreeNode root) {
-        if(root==null){
+        return traverse(root);
+    }
+    static int traverse(TreeNode node){
+        if(node==null){
             return 0;
         }
-        int left=maxDepth(root.left);
-        int right=maxDepth(root.right);
+        int left=traverse(node.left);
+        int right=traverse(node.right);
         return Math.max(left,right)+1;
     }
 }
