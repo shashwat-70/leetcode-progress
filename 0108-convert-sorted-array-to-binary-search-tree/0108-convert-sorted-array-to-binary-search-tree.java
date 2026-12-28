@@ -15,16 +15,16 @@
  */
 class Solution {
     public TreeNode sortedArrayToBST(int[] nums) {
-        return build(nums,0,nums.length-1);
+        return func(nums,0,nums.length-1);
     }
-    public TreeNode build(int[] nums,int s,int e){
-        if(s>e){
+    static TreeNode func(int[] nums,int l,int h){
+        if(l>h){
             return null;
         }
-        int mid=s+(e-s)/2;
-        TreeNode root=new TreeNode(nums[mid]);
-        root.left=build(nums,s,mid-1);
-        root.right=build(nums,mid+1,e);
-        return root;
+        int m=l+(h-l)/2;
+        TreeNode node=new TreeNode(nums[m]);
+        node.left=func(nums,l,m-1);
+        node.right=func(nums,m+1,h);
+        return node;
     }
 }
