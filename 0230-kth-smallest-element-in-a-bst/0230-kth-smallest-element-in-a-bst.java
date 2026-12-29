@@ -14,26 +14,19 @@
  * }
  */
 class Solution {
-    int count=0;
+    int count;
     public int kthSmallest(TreeNode root, int k) {
         if(root==null){
             return -1;
         }
 
-        int l=kthSmallest(root.left,k);
-        if(l!=-1){
-            return l;
-        }
+        int L=kthSmallest(root.left,k);
+        if(L!=-1)   return L;
 
-        if(++count==k){
-            return root.val;
-        }
+        count++;
+        if(count==k)    return root.val;
 
-        int r=kthSmallest(root.right,k);
-        if(r!=-1){
-            return r;
-        }
-
-        return -1;
+        int R=kthSmallest(root.right,k);
+        return R;
     }
 }
