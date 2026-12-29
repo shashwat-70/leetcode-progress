@@ -12,18 +12,18 @@ class Solution {
         if(root==null || root==p || root==q){
             return root;
         }
-        TreeNode l=lowestCommonAncestor(root.left,p,q);
-        TreeNode r=lowestCommonAncestor(root.right,p,q);
-
-        //Root is LCA
-        if(l!=null && r!=null){
+        TreeNode L=lowestCommonAncestor(root.left,p,q);
+        TreeNode R=lowestCommonAncestor(root.right,p,q);
+        if(L!=null && R!=null){
             return root;
         }
-
-        //l or r is LCA
-        if(l!=null)    return l;
-        if(r!=null)    return r;
-
+        if(L!=null){
+            return L;
+        }
+        if(R!=null){
+            return R;
+        }
         return null;
     }
+    
 }
