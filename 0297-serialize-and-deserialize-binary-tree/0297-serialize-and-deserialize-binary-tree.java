@@ -10,60 +10,44 @@
 public class Codec {
 
     // Encodes a tree to a single string.
-    static StringBuilder sb;
-    public static String serialize(TreeNode root) {
-        if(root==null) return "[]";
+    StringBuilder sb;
+    public String serialize(TreeNode root) {
         sb=new StringBuilder();
         sb.append("[");
-        Queue<TreeNode> queue = new LinkedList<>();
-        queue.add(root);
-        while(!queue.isEmpty()){
-            int n=queue.size();
-            for(int i=0;i<n;i++){
-                TreeNode removed=queue.remove();
-                if(removed==null){
-                    sb.append("null");
-                    sb.append(",");
-                    continue;
-                }  
-                sb.append(""+removed.val);
-                sb.append(",");
-                queue.add(removed.left);
-                queue.add(removed.right);
-            }
-        }
-        while(!(sb.charAt(sb.length()-1)>='0' && sb.charAt(sb.length()-1)<='9')){
-            sb.deleteCharAt(sb.length()-1);
-        }
+        help(root);
+        sb.deleteCharAt(sb.length()-1);
         sb.append("]");
         return sb.toString();
     }
+    public void help(TreeNode root){
+        if(root==null){
+            sb.append("null,");
+            return;
+        }
+        sb.append(root.val+",");
+        help(root.left);
+        help(root.right);
+    }
 
     // Decodes your encoded data to tree.
-    
+    TreeNode root;
+    int i;
     public TreeNode deserialize(String data) {
         data=data.substring(1,data.length()-1);
-        if(data.isEmpty())  return null;
-        String[] values=data.split(",");
-        int i=0;
-        Queue<TreeNode> queue=new LinkedList<>();
-        TreeNode root=new TreeNode(Integer.parseInt(values[i]));
-        queue.add(root);
-        i++;
-        while(!queue.isEmpty() && i<values.length){
-            TreeNode removed=queue.remove();
-            if(i<values.length && !values[i].equals("null")){
-                removed.left=new TreeNode(Integer.parseInt(values[i]));
-                queue.add(removed.left);
-            }
-            i++;
-            if(i<values.length && !values[i].equals("null")){
-                removed.right=new TreeNode(Integer.parseInt(values[i]));
-                queue.add(removed.right);
-            }
-            i++;
-        }
+        String[] vals=data.split(",");
+        i=-1;
+        root=helper(vals);
         return root;
+    }
+    public TreeNode helper(String[] data){
+        i++;
+        if(i>=data.length || data[i].equals("null")){
+            return null;
+        }
+        TreeNode node=new TreeNode(Integer.parseInt(data[i]));
+        node.left=helper(data);
+        node.right=helper(data);
+        return node;
     }
 }
 
