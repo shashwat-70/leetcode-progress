@@ -14,24 +14,18 @@
  * }
  */
 class Solution {
-    static int max;
+    int max=Integer.MIN_VALUE;
     public int maxPathSum(TreeNode root) {
-        max=Integer.MIN_VALUE;
-        sum(root);
+        help(root);
         return max;
     }
-    
-    public static int sum(TreeNode root){
+    public int help(TreeNode root){
         if(root==null){
             return 0;
         }
-
-        int ro=root.val;
-        int l=Math.max(0,sum(root.left));
-        int r=Math.max(0,sum(root.right));
-
-        max=Math.max(max,ro+l+r);//ro+l+r -> local maximum
-
-        return Math.max(l+ro,r+ro);//whats to be passed to other calls to create a valid path
+        int l=Math.max(0,help(root.left));
+        int r=Math.max(0,help(root.right));
+        max=Math.max(root.val+l+r,max);
+        return Math.max(root.val+l,root.val+r);
     }
 }
