@@ -14,22 +14,20 @@
  * }
  */
 class Solution {
-    static ArrayList<Integer> nums;
+    int sum=0;
     public int sumNumbers(TreeNode root) {
-        nums=new ArrayList<>();
-        traverse(root,root.val);
-        int sum=0;
-        for(int i=0;i<nums.size();i++){
-            sum+=nums.get(i);
+        if(root==null){
+            return sum;
         }
+        traverse(root,""+root.val);
         return sum;
     }
-    public static void traverse(TreeNode root,int s){
+    public void traverse(TreeNode root,String s){
         if(root.left==null && root.right==null){
-            nums.add(s);
+            sum+=Integer.parseInt(s);
             return;
         }
-        if(root.left!=null) traverse(root.left,s*10+root.left.val);
-        if(root.right!=null)    traverse(root.right,s*10+root.right.val);
+        if(root.left!=null) traverse(root.left,s+root.left.val);
+        if(root.right!=null) traverse(root.right,s+root.right.val);
     }
 }
